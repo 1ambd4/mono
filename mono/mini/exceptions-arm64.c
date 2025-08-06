@@ -529,6 +529,8 @@ handle_signal_exception (gpointer obj)
 /*
  * This is the function called from the signal handler
  */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wint-conversion"
 gboolean
 mono_arch_handle_exception (void *ctx, gpointer obj)
 {
@@ -556,6 +558,7 @@ mono_arch_handle_exception (void *ctx, gpointer obj)
 
 	return TRUE;
 }
+#pragma GCC diagnostic pop
 
 gpointer
 mono_arch_ip_from_context (void *sigctx)
